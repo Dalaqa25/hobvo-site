@@ -66,7 +66,7 @@ nav.scrolled{border-color:var(--line)}
 .hero-note{margin-top:22px;font-size:14px;color:var(--muted2)}
 
 /* product mockup */
-.stage{position:relative;height:600px;min-width:0}
+.stage{position:relative;height:650px;min-width:0}
 .win{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 90px -20px rgba(20,23,31,.25),0 6px 18px rgba(20,23,31,.06)}
 .win.back{left:56px;right:-10px;top:0;padding:22px 26px;opacity:.8;transform:scale(.96);transform-origin:top center}
 .win.back .r{display:flex;justify-content:space-between;align-items:center;font-size:15px}
@@ -81,6 +81,11 @@ nav.scrolled{border-color:var(--line)}
 .found{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2)}
 .task{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;line-height:1.2;margin:8px 0 4px;letter-spacing:-.02em}
 .when{font-size:14px;color:var(--muted2)}
+.apps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.apps span{font-size:12px;font-weight:600;color:var(--muted);background:var(--light2);padding:5px 10px;border-radius:8px}
+.apps span+span::before{content:"→ ";color:var(--muted2)}
+#mtask,#mwhen,#mapps{transition:opacity .35s}
+.fade{opacity:0}
 .steps{margin:22px 0 24px;display:flex;flex-direction:column;gap:10px}
 .st{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted2);transition:color .4s}
 .st .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:all .4s}
@@ -194,6 +199,29 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted2)}
 footer .logo{font-size:20px;color:var(--dark)}
 
+
+/* under the hood */
+.hood{margin-top:56px;display:flex;flex-direction:column;gap:18px}
+.hrow{display:grid;grid-template-columns:190px 1fr 380px;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 36px}
+.hk{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;display:flex;flex-direction:column;gap:6px}
+.hk span{font-size:13px;letter-spacing:.12em;color:var(--accent)}
+.hb h3{font-size:22px;margin-bottom:8px}
+.hb p{color:var(--muted);font-size:16px}
+.hv{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:10px}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chain span{font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:7px 11px;border-radius:10px}
+.chain i{width:18px;height:2px;background:var(--accent);opacity:.5}
+.hint{font-size:13px;color:var(--muted2)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;color:var(--muted)}
+.code b{color:var(--accent);font-weight:700;margin-right:6px}
+.code em{font-style:normal;color:var(--green);font-weight:600}
+.mini p{font-size:15px}
+.mini .mbtns{margin-top:12px}
+.mini .mbtn{font-size:14px;padding:9px 18px}
+.mini .mghost{font-size:14px}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -203,8 +231,9 @@ footer .logo{font-size:20px;color:var(--dark)}
   section{padding:88px 0}
   .hero{padding:56px 0 80px}
   .hero-grid,.founder{grid-template-columns:1fr;gap:56px}
-  .stage{height:590px;max-width:560px}
+  .stage{height:640px;max-width:560px}
   .cards3,.ex{grid-template-columns:1fr}
+  .hrow{grid-template-columns:1fr;gap:18px;padding:26px}
   .flow,.tgrid{grid-template-columns:1fr 1fr;gap:36px 20px}
   .flow::before{display:none}
   .nav-links{display:none}
@@ -218,7 +247,7 @@ footer .logo{font-size:20px;color:var(--dark)}
   .win.back{left:24px;right:0}
   .win.front{right:0;padding:24px 22px}
   .task{font-size:22px}
-  .stage{height:540px}
+  .stage{height:600px}
   .toast{left:12px;right:12px}
   .cta-box{padding:56px 24px;border-radius:24px}
   .nav-cta{padding:10px 14px;font-size:14px}
@@ -236,6 +265,7 @@ footer .logo{font-size:20px;color:var(--dark)}
     <a href="#" class="logo"><i></i>Hobvo</a>
     <div class="nav-links">
       <a href="#how">How it works</a>
+      <a href="#hood">Under the hood</a>
       <a href="#example">Example</a>
       <a href="#trust">Trust</a>
       <a href="#compare">Compare</a>
@@ -249,7 +279,7 @@ footer .logo{font-size:20px;color:var(--dark)}
     <div>
       <span class="badge"><b></b>Early access · Built in Tbilisi</span>
       <h1>Your team repeats work every day. <em>Hobvo automates it.</em></h1>
-      <p class="lead">Hobvo is an AI background worker. It finds the tasks your team does again and again, builds and tests the automation, and runs it once you say yes.</p>
+      <p class="lead">Hobvo is an AI background worker. It connects to your company’s tools, finds the tasks your team repeats across email, spreadsheets, CRM and chat, builds and tests the automation, and runs it once you say yes.</p>
       <div class="hero-ctas">
         <a href="#pilot" class="btn btn-primary">Request a free pilot
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -263,24 +293,25 @@ footer .logo{font-size:20px;color:var(--dark)}
       <div class="win front">
         <div class="mhead"><span class="logo"><i></i>Hobvo</span><span class="live"><i></i>Working in background</span></div>
         <p class="found">Found repeated work</p>
-        <p class="task">Order emails copied into a spreadsheet</p>
-        <p class="when">Every morning · Logistics team · ~1 hour a day</p>
+        <p class="task" id="mtask">Order emails copied into a spreadsheet</p>
+        <p class="when" id="mwhen">Every morning · Logistics team · ~1 hour a day</p>
+        <div class="apps" id="mapps"></div>
         <div class="steps">
-          <div class="st" data-s="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7"/></svg></span>Spotted the pattern in 214 emails</div>
+          <div class="st" data-s="0"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7"/></svg></span><span id="ms0">Spotted the pattern in 214 emails</span></div>
           <div class="st" data-s="1"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7"/></svg></span>Automation built</div>
-          <div class="st" data-s="2"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7"/></svg></span>Tested on last week’s emails</div>
+          <div class="st" data-s="2"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7"/></svg></span><span id="ms2">Tested on last week’s data</span></div>
         </div>
         <div class="mbtns"><span class="mbtn wait" id="mbtn">Turn on</span><span class="mghost">Not now</span></div>
       </div>
-      <div class="toast" id="toast"><span class="big">5h</span><div><b>Saved this week</b><span>Order entry runs every morning</span></div></div>
+      <div class="toast" id="toast"><span class="big" id="tbig">5h</span><div><b>Saved this week</b><span id="tsub">Order entry runs every morning</span></div></div>
     </div>
   </div>
 </header>
 
 <div class="strip">
   <div class="wrap">
-    <p>Built for teams that live in email and spreadsheets</p>
-    <div class="tools"><span>Gmail</span><span>Outlook</span><span>Google Sheets</span><span>Excel</span><span>Google Drive</span></div>
+    <p>Works across the tools your team already uses</p>
+    <div class="tools"><span>Gmail</span><span>Outlook</span><span>Sheets</span><span>Excel</span><span>Slack</span><span>Teams</span><span>HubSpot</span><span>Notion</span><span>Drive</span></div>
   </div>
 </div>
 
@@ -303,11 +334,42 @@ footer .logo{font-size:20px;color:var(--dark)}
     <h2 class="rv">Connect once. Hobvo does the finding and the building.</h2>
     <div class="flow">
       <div class="fstep rv d1"><div class="bubble"><svg viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0V7zM12 17v4"/></svg></div><p class="k">01</p><h3>Connect</h3><p>Sign in with Google or Microsoft and choose which tools Hobvo can see.</p></div>
-      <div class="fstep rv d2"><div class="bubble"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><p class="k">02</p><h3>Spot</h3><p>It groups similar emails and spreadsheet updates, and finds the steps people repeat.</p></div>
+      <div class="fstep rv d2"><div class="bubble"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><p class="k">02</p><h3>Spot</h3><p>It follows activity across your tools and finds the same steps people repeat.</p></div>
       <div class="fstep rv d3"><div class="bubble"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div><p class="k">03</p><h3>Build and test</h3><p>AI writes the automation and tests it on your past data before you ever see it.</p></div>
       <div class="fstep rv"><div class="bubble"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><p class="k">04</p><h3>One click</h3><p>You turn it on. It runs live in the background, on our servers or yours.</p></div>
     </div>
     <div class="how-note rv"><span><b>Built on a working engine.</b> Hobvo runs on the automation engine we built for ModelGrow.</span><span>Login details stay encrypted.</span></div>
+  </div>
+</section>
+
+
+<section id="hood">
+  <div class="wrap">
+    <p class="eyebrow rv">Under the hood</p>
+    <h2 class="rv">What Hobvo actually does, step by step.</h2>
+    <p class="lead rv">Not just email. Hobvo works with any repeated task that moves through your company’s tools.</p>
+    <div class="hood">
+      <div class="hrow rv">
+        <div class="hk"><span>01</span>Integrate</div>
+        <div class="hb"><h3>Plugs into your systems, with your permission</h3><p>Secure sign-in with Google Workspace or Microsoft 365, then the apps your team uses: Slack, Teams, HubSpot, Notion, Drive and more. Read-only by default. The owner picks every tool, and login keys are stored encrypted.</p></div>
+        <div class="hv"><div class="chips"><span>Gmail</span><span>Sheets</span><span>Slack</span><span>HubSpot</span><span>Outlook</span><span>Excel</span><span>Notion</span><span>Teams</span></div></div>
+      </div>
+      <div class="hrow rv">
+        <div class="hk"><span>02</span>Understand</div>
+        <div class="hb"><h3>Maps how work really flows</h3><p>Hobvo reads activity, not just messages: an email arrives, a row is added, a file is saved, a message is posted, a deal moves. It links events that happen together, finds the chains that repeat across days and people, and ranks them by the time they cost.</p></div>
+        <div class="hv"><div class="chain"><span>Email arrives</span><i></i><span>Row added</span><i></i><span>Reply sent</span></div><p class="hint">Seen 41 times this month · ~6 min each</p></div>
+      </div>
+      <div class="hrow rv">
+        <div class="hk"><span>03</span>Design</div>
+        <div class="hb"><h3>Builds the automation in the background</h3><p>For each chain, an AI agent writes a workflow on our automation engine: the trigger, the steps and the rules. It then replays it on a safe copy of your past data, with nothing sent for real, and checks the result against what your team actually did.</p></div>
+        <div class="hv"><div class="code"><b>When</b> order email arrives<br><b>Then</b> read order details<br><b>Then</b> add row to “Orders 2026”<br><b>Then</b> send status to customer<br><em>✓ Matched 39 of 41 past cases</em></div></div>
+      </div>
+      <div class="hrow rv">
+        <div class="hk"><span>04</span>Suggest and go live</div>
+        <div class="hb"><h3>You approve, it goes to production</h3><p>You get a plain-language card: what it does, what it can touch, how it scored in testing, and the time it saves. One click deploys it live on our cloud or your servers. It is monitored, every run is logged, and if something looks wrong it pauses and asks you.</p></div>
+        <div class="hv"><div class="mini"><p><b>Turn on “Order entry”?</b></p><p class="hint">Saves ~5 hours a week · Can read 1 inbox, edit 1 sheet</p><div class="mbtns"><span class="mbtn">Turn on</span><span class="mghost">Not now</span></div></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -422,7 +484,18 @@ footer .logo{font-size:20px;color:var(--dark)}
   function final(){st.forEach(function(s){s.className='st on'});btn.className='mbtn';}
   if(reduce){final();return}
   var t=[];function at(ms,fn){t.push(setTimeout(fn,ms))}
+  var S=[
+    {t:"Order emails copied into a spreadsheet",w:"Every morning · Logistics team · ~1 hour a day",a:["Gmail","Google Sheets"],s:"Spotted the pattern in 214 emails",b:"5h",x:"Order entry runs every morning"},
+    {t:"Weekly sales report built by hand",w:"Every Monday · Sales team · ~2 hours a week",a:["HubSpot","Excel","Slack"],s:"Spotted the same steps in 12 reports",b:"2h",x:"Report posts to Slack every Monday"},
+    {t:"New hires set up step by step",w:"Every new hire · HR team · ~3 hours each",a:["Microsoft 365","Teams","Drive"],s:"Spotted the pattern in 9 onboardings",b:"3h",x:"Accounts and welcome pack ready on day one"},
+    {t:"Support requests sorted by hand",w:"All day · Support team · ~40 min a day",a:["Outlook","Notion","Teams"],s:"Spotted the pattern in 380 requests",b:"4h",x:"Requests go to the right person"}
+  ],k=0;
+  var mt=document.getElementById('mtask'),mw=document.getElementById('mwhen'),ma=document.getElementById('mapps');
+  function show(c){mt.textContent=c.t;mw.textContent=c.w;ma.innerHTML=c.a.map(function(x){return '<span>'+x+'</span>'}).join('');document.getElementById('ms0').textContent=c.s;document.getElementById('tbig').textContent=c.b;document.getElementById('tsub').textContent=c.x;}
+  show(S[0]);
   function cycle(){
+    [mt,mw,ma].forEach(function(e){e.classList.add('fade')});
+    setTimeout(function(){show(S[k%S.length]);k++;[mt,mw,ma].forEach(function(e){e.classList.remove('fade')})},350);
     reset();
     st.forEach(function(s,i){at(600+i*1300,function(){s.className='st run'});at(1500+i*1300,function(){s.className='st on'})});
     at(4600,function(){btn.className='mbtn'});
